@@ -6,7 +6,9 @@
 <title>Virtual closet</title>
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,11 +16,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{color-scheme:light dark;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--wall:light-dark(#e9e9ee,#2c2c2e);--ink:light-dark(#000,#fff);--mute:light-dark(#636366,#98989f);--line:light-dark(#e5e5ea,#38383a);--wood:light-dark(#c7c7cc,#636366);--wood2:light-dark(#aeaeb2,#48484a);--esp:light-dark(#1c1c1e,#f2f2f7);--esp-ink:light-dark(#fff,#000);--honey:light-dark(#0071ec,#0a84ff);--inner:light-dark(rgba(120,120,128,.12),rgba(120,120,128,.24));--steel:linear-gradient(#fbfbfd,#d1d1d6 45%,#8e8e93);--glass:light-dark(rgba(255,255,255,.72),rgba(28,28,30,.72))}
+:root{color-scheme:light dark;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--bg:light-dark(#fff,#000);--panel:light-dark(#f5f5f7,#1c1c1e);--card:light-dark(#fff,#1c1c1e);--wall:light-dark(#efeff2,#2c2c2e);--ink:light-dark(#000,#fff);--mute:light-dark(#636366,#98989f);--line:light-dark(#e5e5ea,#38383a);--wood:light-dark(#c7c7cc,#636366);--wood2:light-dark(#aeaeb2,#48484a);--esp:light-dark(#1c1c1e,#f2f2f7);--esp-ink:light-dark(#fff,#000);--honey:light-dark(#0071ec,#0a84ff);--inner:light-dark(rgba(120,120,128,.12),rgba(120,120,128,.24));--steel:linear-gradient(#fbfbfd,#d1d1d6 45%,#8e8e93);--glass:light-dark(rgba(255,255,255,.72),rgba(28,28,30,.72))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 input,select{font:inherit;font-size:16px;color:inherit}
 img{display:block}
@@ -31,14 +33,14 @@ img{display:block}
 <style>
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
 header.top img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 .5px var(--line)}
-header.top h1{font-size:34px;line-height:41px}
+header.top h1{font-size:34px;line-height:40px}
 header.top p{margin:0;font-size:13px;color:var(--mute)}
 
 main{max-width:760px;margin:0 auto;padding:0 16px}
 section.view{display:none}section.view.on{display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;background:var(--card);box-shadow:0 0 0 .5px var(--line);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:500;min-height:40px;white-space:nowrap}
+.chip{flex:none;border:0;background:var(--panel);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:500;min-height:40px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--esp);color:var(--esp-ink);border-color:var(--esp)}
 .chip small{opacity:.65;margin-left:4px}
 .dot{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);flex:none}
@@ -58,7 +60,7 @@ nav.tabs a.on{color:var(--ink);background:var(--inner)}
 <header class="top">
   <img src="icon.png" alt="">
   <div><h1>My closet</h1><p id="stats">Loading your closet…</p></div>
-  <button id="gear" aria-label="Settings" style="margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button id="gear" aria-label="Settings" style="margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <main>
@@ -102,23 +104,47 @@ nav.tabs a.on{color:var(--ink);background:var(--inner)}
 .seg{display:inline-flex;background:var(--inner);border-radius:10px;padding:2px}
 .seg button{border:0;background:none;padding:7px 14px;border-radius:10px;font-size:14px;font-weight:600;min-height:38px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);border-radius:10px;padding:7px 10px;min-height:40px;font-size:14px}
+select.sort{border:0;background:var(--panel);border-radius:10px;padding:7px 10px;min-height:40px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:8px}
 .grid .fold{background:var(--card)}
 .closet .fold,.shelf .fold{background:transparent}
+.cats{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:.5px solid var(--line);margin:2px 0 6px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:0;background:none;padding:10px 0 9px;min-height:44px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-.5px}
+.cat sup{font-size:10px;margin-left:2px;vertical-align:6px}
+.cat[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+details.filt{margin:4px 0}
+details.filt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500}
+details.filt summary::-webkit-details-marker{display:none}
+details.filt summary svg{transition:transform .2s}details.filt[open] summary svg{transform:rotate(180deg)}
+.cs{margin:22px 0 6px}
+.cs h3{font-size:24px;margin:0 0 10px}
+.cs h3 span{font-family:var(--font);font-size:13px;color:var(--mute);margin-left:6px;vertical-align:3px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
+@media(min-width:600px){.cgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.tile{border:0;background:none;padding:0;text-align:left;color:inherit}
+.tile .ph{background:var(--panel);border-radius:6px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;transition:transform .2s}
+.tile:active .ph{transform:scale(.97)}
+.tile img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+.tile .b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:7px;min-height:14px}
+.tile .n{font-size:14px;line-height:1.3;margin-top:1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
-.insight div{background:var(--card);border-radius:16px;padding:12px 14px}
-.insight b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.insight div{background:var(--panel);border-radius:16px;padding:12px 14px}
+.insight b{display:block;font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.1}
 .insight span{font-size:12px;color:var(--mute)}
 </style>
 <section class="view" id="v-closet">
-  <div class="chips" id="fStyle"></div>
-  <div class="chips" id="fType"></div>
-  <div class="chips" id="fColor"></div>
-  <div class="chips" id="fBrand"></div>
+  <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
   <div class="viewbar">
-    <div class="seg" id="cView"><button data-v="closet" aria-pressed="true">Closet</button><button data-v="grid" aria-pressed="false">Grid</button></div>
-    <select class="sort" id="cSort" aria-label="Sort"><option value="type">Sort: type</option><option value="color">Sort: color</option><option value="brand">Sort: brand</option><option value="new">Sort: newest</option><option value="worn">Sort: most worn</option><option value="least">Sort: least worn</option></select>
+    <details class="filt" id="filt"><summary><span id="filtLab">Filter &amp; sort</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 4 4 4 4-4"/></svg></summary></details>
+    <div class="seg" id="cView"><button data-v="catalog" aria-pressed="true">Catalog</button><button data-v="closet" aria-pressed="false">Closet</button></div>
+  </div>
+  <div id="filtBody" hidden>
+    <div class="chips" id="fStyle"></div>
+    <div class="chips" id="fType"></div>
+    <div class="chips" id="fColor"></div>
+    <div class="chips" id="fBrand"></div>
+    <select class="sort" id="cSort" aria-label="Sort"><option value="type">Sort by type</option><option value="brand">Sort by brand</option><option value="color">Sort by color</option><option value="new">Newest first</option><option value="worn">Most worn</option><option value="least">Least worn</option></select>
   </div>
   <div id="closetWrap">
     <div class="closet">
@@ -131,14 +157,14 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
     <div class="shelf"><h3>Shoe rack</h3><div class="strip" id="rack"></div></div>
     <div class="shelf" id="trayWrap"><h3>Accessories</h3><div class="strip" id="tray"></div></div>
   </div>
-  <div class="grid" id="grid" hidden></div>
+  <div id="catalog"></div>
   <div class="insight" id="insight"></div>
 </section>
 
 <!-- BUILD -->
 <style>
 .bhead{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:8px 0 6px}
-.bhead h2{font-size:26px}
+.bhead h2{font-size:30px}
 #guide{background:color-mix(in srgb,var(--honey) 12%,var(--card));color:light-dark(#0062ce,#3f9eff);border-radius:14px;padding:10px 14px;font-weight:600;margin:6px 0;display:none}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--wall);border-radius:22px;padding:12px}
 .slot{position:relative;border:1.5px dashed light-dark(#c7c7cc,#48484a);background:var(--card);border-radius:16px;display:grid;place-items:center;aspect-ratio:1/1.05;color:var(--mute);font-size:14px;font-weight:600;padding:8px}
@@ -152,10 +178,10 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
 .slot.small{aspect-ratio:1.5/1}
 .slot.flash{animation:flash .9s}
 @keyframes flash{30%{box-shadow:0 0 0 4px var(--honey)}}
-.save{background:var(--card);border-radius:22px;padding:12px 14px;margin-top:12px}
+.save{background:var(--panel);border-radius:22px;padding:12px 14px;margin-top:12px}
 .save input[type=text],.save input[type=date],.field{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px}
 .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
-.oc{background:var(--card);border:0;border-radius:18px;padding:8px;text-align:left}
+.oc{background:var(--panel);border:0;border-radius:18px;padding:8px;text-align:left}
 .oc .col{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--wall);border-radius:12px;padding:6px;aspect-ratio:1}
 .oc .col img{width:100%;height:100%;object-fit:contain}
 .oc b{display:block;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -191,10 +217,10 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
 <!-- CALENDAR -->
 <style>
 .calhead{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
-.calhead h2{font-size:24px}
+.calhead h2{font-size:28px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .dow{font-size:12px;color:var(--mute);text-align:center;font-weight:600}
-.day{border:0;background:var(--card);border-radius:12px;aspect-ratio:.72;padding:3px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.day{border:0;background:var(--panel);border-radius:12px;aspect-ratio:.72;padding:3px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .day.out{visibility:hidden}
 .day .n{font-size:12px;font-weight:600;text-align:left;padding-left:3px}
 .day.today{outline:2.5px solid var(--esp)}
@@ -202,7 +228,7 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
 .day .th img{width:100%;height:100%;object-fit:contain}
 .day.plan::after{content:"";position:absolute;right:5px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--honey)}
 .legend{font-size:13px;color:var(--mute);margin:8px 0}
-.rot{background:var(--card);border-radius:22px;padding:12px 14px;margin-top:14px}
+.rot{background:var(--panel);border-radius:22px;padding:12px 14px;margin-top:14px}
 .rot h3{font-size:18px;margin-bottom:6px}
 .bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
 .bar img{width:44px;height:44px;object-fit:contain;background:var(--wall);border-radius:10px}
@@ -223,14 +249,14 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
 <!-- ADD -->
 <style>
 .addhero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.06);background:var(--card);border-radius:22px;min-height:120px;font-weight:600;cursor:pointer;position:relative}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:var(--panel);border-radius:22px;min-height:120px;font-weight:600;cursor:pointer;position:relative}
 .big svg{width:34px;height:34px}
 .big input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .tip{font-size:14px;color:var(--mute);margin:10px 2px}
 .queue{display:flex;gap:6px;overflow-x:auto;margin:6px 0}
 .queue img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none;opacity:.6}
 .queue img.cur{opacity:1;outline:2.5px solid var(--esp)}
-.editor{background:var(--card);border-radius:22px;padding:12px;margin-top:10px}
+.editor{background:var(--panel);border-radius:22px;padding:12px;margin-top:10px}
 .cv{position:relative;border-radius:14px;overflow:hidden;background:var(--wall)}
 #cv{width:100%;display:block;max-height:60vh;object-fit:contain}
 #cv.brush{touch-action:none;cursor:crosshair}
@@ -278,6 +304,14 @@ select.sort{border:0;box-shadow:0 0 0 .5px var(--line);background:var(--card);bo
     <div class="chips" id="iStyle"></div>
     <div class="lab">Color</div>
     <div class="chips" id="iColor"></div>
+    <details class="filt" id="moreD"><summary>More details (optional) <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 4 4 4 4-4"/></svg></summary>
+      <div class="lab">Size</div><input class="field" type="text" id="iSize" placeholder="e.g. M, L, 32x30, 10.5" autocomplete="off">
+      <div class="lab">Fabric</div><input class="field" type="text" id="iFabric" list="fabricOpts" placeholder="e.g. Cotton, Fleece, Wool" autocomplete="off">
+      <datalist id="fabricOpts"><option value="Cotton"><option value="Cotton blend"><option value="Fleece"><option value="Wool"><option value="Merino wool"><option value="Denim"><option value="Flannel"><option value="Corduroy"><option value="Linen"><option value="Polyester"><option value="Performance"><option value="Nylon"><option value="Leather"><option value="Suede"><option value="Canvas"></datalist>
+      <div class="lab">Season</div><div class="chips" id="iSeason"></div>
+      <div class="lab">Condition</div><div class="chips" id="iCond"></div>
+      <div class="lab">Notes</div><textarea class="field" id="iNotes" rows="2" placeholder="Fit, details, where you got it…" style="resize:vertical;font:inherit"></textarea>
+    </details>
     <div class="row" style="margin-top:16px">
       <button class="btn" type="submit" id="iSave" style="flex:1">Save to closet</button>
       <button class="btn ghost" type="button" id="iSkip">Skip</button>
@@ -300,6 +334,19 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;background:var(--bg);border-radius:14px;padding:10px}
 .pgrid .fold.hang{background:transparent;box-shadow:none;position:relative;padding-top:18px}
 .pgrid .fold.hang::before{content:"";position:absolute;top:4px;left:22%;right:22%;height:14px;border:3px solid var(--wood);border-bottom-width:4px;border-radius:50% 50% 2px 2px/100% 100% 2px 2px}
+.pd{display:grid;gap:18px}
+@media(min-width:700px){.pd{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.pdimg{background:var(--panel);border-radius:8px;height:min(44vh,460px);width:100%;display:grid;place-items:center}
+@media(min-width:700px){.pdimg{height:auto;aspect-ratio:4/5}}
+.pdimg img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.14))}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pdt{font-size:30px;line-height:1.1;margin:4px 0 14px}
+.spec{display:grid;grid-template-columns:7.5em minmax(0,1fr);margin:0;border-top:.5px solid var(--line)}
+.spec dt,.spec dd{margin:0;padding:9px 0;border-bottom:.5px solid var(--line);font-size:15px}
+.spec dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:11px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;box-shadow:0 0 0 .5px var(--line)}
+.pdn{font-size:15px;color:var(--mute);margin:12px 0 0}
+.btn.sq{border-radius:10px;letter-spacing:.04em}
 .ibig{background:var(--wall);border-radius:18px;padding:12px;display:grid;place-items:center}
 .ibig img{max-height:300px;width:100%;object-fit:contain}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -337,6 +384,7 @@ const TYPES=[
 ].map(([id,label,slots,home],i)=>({id,label,slots:slots.split(' '),home,i}));
 const T=Object.fromEntries(TYPES.map(t=>[t.id,t]));
 const GROUPS=[['shirt','Shirts'],['layer','Layers'],['pants','Bottoms'],['shoes','Shoes'],['acc','Accessories']];
+const SEASONS=['All year','Spring/Summer','Fall/Winter'],CONDS=['New','Good','Worn'];
 const HOMES=[['hang','Hanger'],['drawer','Drawer'],['rack','Shoe rack'],['tray','Tray']];
 const STYLES=[['professional','Professional'],['workwear','Workwear'],['casual','Casual'],['lounge','Lounge']];
 const COLORS=[['Black','#1d1b1a'],['Charcoal','#45464a'],['Grey','#9a9a9a'],['White','#fbfbf8'],['Cream','#efe5cf'],['Tan','#c9a77c'],['Khaki','#b8ab84'],['Brown','#6e4a2f'],['Navy','#1f2a44'],['Blue','#3c69b0'],['Light blue','#a9c6e8'],['Denim','#5a7699'],['Green','#3f7a4f'],['Olive','#6b6a3a'],['Burgundy','#6c1f2c'],['Red','#b8322e'],['Orange','#d9782d'],['Yellow','#e2c04a'],['Pink','#e3a3b4'],['Purple','#6a4c8c'],['Multi','conic-gradient(#b8322e,#e2c04a,#3f7a4f,#3c69b0,#6a4c8c,#b8322e)']];
@@ -364,7 +412,7 @@ const HOOK=`<svg viewBox="0 0 124 56" aria-hidden="true"><path d="M62 30V23c0-4 
 
 /* ---------- state ---------- */
 const S={items:new Map(),outfits:new Map(),log:new Map(),ready:false,
- f:{style:'',type:'',color:'',brand:''},view:'closet',sort:'type',
+ f:{style:'',type:'',color:'',brand:''},view:'catalog',cat:'all',sort:'type',
  build:{layer:null,shirt:null,pants:null,shoes:null,acc:null},locks:{},bStyle:'',guided:[],targetDate:null,
  month:(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})()};
 
@@ -433,8 +481,9 @@ const foldHtml=(i,cls='')=>`<button class="fold ${cls}" type="button" data-item=
 function renderCloset(){
  renderFilters();
  const items=sorted(allItems().filter(passFilter));
- const grid=S.view==='grid';$('grid').hidden=!grid;$('closetWrap').hidden=grid;
- if(grid){$('grid').innerHTML=items.map(i=>foldHtml(i)).join('')||`<div class="empty" style="grid-column:1/-1">${S.items.size?'Nothing matches these filters.':'Your closet is empty. Head to Add to photograph your first piece.'}</div>`}
+ const cat=S.view==='catalog';$('catalog').hidden=!cat;$('closetWrap').hidden=cat;$('cats').hidden=!cat;
+ const nf=['style','type','color','brand'].filter(k=>S.f[k]).length;$('filtLab').textContent=nf?`Filter & sort · ${nf}`:'Filter & sort';
+ if(cat){renderCatalog(items)}
  else{
   const hang=items.filter(i=>i.home==='hang');
   $('rail').innerHTML=hang.length?hang.map(i=>`<button class="hg" type="button" data-item="${esc(i.id)}" aria-label="${esc(i.name)}">${HOOK}<div class="g"><img src="${safeSrc(i.img)}" alt="" loading="lazy"></div><div class="nm">${esc(i.name||typeLabel(i.type))}</div></button>`).join('')
@@ -449,6 +498,21 @@ function renderCloset(){
  const{c}=wearCounts(),a=allItems(),never=a.filter(i=>!c[i.id]).length,outs=S.outfits.size;
  $('insight').innerHTML=a.length?`<div><b>${comboCount().toLocaleString()}</b><span>outfit combos from ${a.length} pieces</span></div><div><b>${outs}</b><span>saved outfits</span></div><div><b>${never}</b><span>pieces never logged as worn</span></div>`:'';
 }
+const CATS=[['all','All'],['layer','Layers'],['shirt','Shirts'],['pants','Bottoms'],['shoes','Shoes'],['acc','Accessories']];
+const catOf=i=>T[i.type]?.slots[0]||'acc';
+const plural=l=>/s$/i.test(l)?l:/(sh|ch|x)$/i.test(l)?l+'es':/[^aeiou]y$/i.test(l)?l.slice(0,-1)+'ies':l+'s';
+const tileHtml=i=>`<button class="tile" type="button" data-item="${esc(i.id)}"><div class="ph"><img src="${safeSrc(i.img)}" alt="" loading="lazy"></div><span class="b">${esc(i.brand||'')}</span><span class="n">${esc(i.name||typeLabel(i.type))}</span></button>`;
+function renderCatalog(items){const all=allItems().filter(passFilter);
+ $('cats').innerHTML=CATS.map(([k,l])=>{const n=k==='all'?all.length:all.filter(i=>catOf(i)===k).length;return `<button class="cat" type="button" role="tab" aria-pressed="${S.cat===k}" data-cat="${k}">${l}<sup>${n}</sup></button>`}).join('');
+ const list=items.filter(i=>S.cat==='all'||catOf(i)===S.cat);
+ if(!list.length){$('catalog').innerHTML=`<div class="empty">${S.items.size?'Nothing here with these filters.':'Your closet is empty. Tap Add to photograph your first piece.'}</div>`;return}
+ let groups;const by=f=>{const m=new Map();for(const i of list){const k=f(i);if(!m.has(k))m.set(k,[]);m.get(k).push(i)}return[...m]};
+ if(S.sort==='type')groups=TYPES.map(t=>[plural(t.label),list.filter(i=>i.type===t.id)]).filter(g=>g[1].length);
+ else if(S.sort==='brand')groups=by(i=>i.brand||'No brand');
+ else if(S.sort==='color')groups=by(i=>i.color||'Other');
+ else groups=[[{new:'Newest first',worn:'Most worn',least:'Least worn'}[S.sort],list]];
+ $('catalog').innerHTML=groups.map(([t,its])=>`<section class="cs"><h3>${esc(t)}<span>${its.length}</span></h3><div class="cgrid">${its.map(tileHtml).join('')}</div></section>`).join('');
+}
 function cover(){const r=$('rail'),mid=r.scrollLeft+r.clientWidth/2;for(const h of r.children){const c=h.offsetLeft+h.offsetWidth/2,d=Math.min(1,Math.abs(c-mid)/260);h.style.transform=`scale(${1.06-d*.18})`;h.style.opacity=1-d*.35}}
 $('rail').addEventListener('scroll',()=>requestAnimationFrame(cover),{passive:true});
 const step=dir=>{const r=$('rail');r.scrollBy({left:dir*124,behavior:'smooth'})};
@@ -456,20 +520,24 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{if(location.hash.replace('#','')!=='closet'&&location.hash)return;if(document.querySelector('dialog[open]'))return;if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 $('v-closet').addEventListener('click',e=>{
  const f=e.target.closest('[data-k]');if(f){S.f[f.dataset.k]=S.f[f.dataset.k]===f.dataset.v?'':f.dataset.v;renderCloset();return}
+ const ct=e.target.closest('[data-cat]');if(ct){S.cat=ct.dataset.cat;renderCloset();return}
  const df=e.target.closest('.dfront');if(df){const d=df.parentElement;d.classList.toggle('open');df.setAttribute('aria-expanded',d.classList.contains('open'));return}
  const it=e.target.closest('[data-item]');if(it){if(it.classList.contains('hg')){it.classList.remove('swing');void it.offsetWidth;it.classList.add('swing')}openItem(it.dataset.item)}
 });
 $('cView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;[...$('cView').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderCloset()};
 $('cSort').onchange=e=>{S.sort=e.target.value;renderCloset()};
+$('filt').addEventListener('toggle',()=>{$('filtBody').hidden=!$('filt').open});
 
 /* ---------- item sheet ---------- */
 function openItem(id){const i=S.items.get(id);if(!i)return;const{c,last}=wearCounts();
  const outsWith=[...S.outfits.values()].filter(o=>Object.values(o.slots||{}).includes(id)).length;
- $('itemBody').innerHTML=`<div class="shtop"><h3>${esc(i.name||typeLabel(i.type))}</h3><button class="x" data-close aria-label="Close">×</button></div>
- <div class="ibig"><img src="${safeSrc(i.img)}" alt=""></div>
- <div class="meta">${i.brand?`<span class="pill"><b>${esc(i.brand)}</b></span>`:''}<span class="pill">${esc(typeLabel(i.type))}</span><span class="pill">${esc(HOMES.find(h=>h[0]===i.home)?.[1]||'')}</span>${i.color?`<span class="pill"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${CHEX[i.color]||'#ccc'};vertical-align:-1px;margin-right:5px;border:1px solid var(--line)"></span>${esc(i.color)}</span>`:''}${(i.styles||[]).map(s=>`<span class="pill">${esc(STYLES.find(x=>x[0]===s)?.[1]||s)}</span>`).join('')}</div>
- <p style="margin:4px 0 12px;color:var(--mute);font-size:14px">Worn ${c[id]||0}×${last[id]?' · last '+esc(fmtDay(last[id])):''} · in ${outsWith} saved outfit${outsWith===1?'':'s'}</p>
- <div class="row"><button class="btn" id="styleIt" style="flex:1">Style it</button><button class="btn ghost" id="editIt">Edit</button><button class="btn ghost" id="delIt">Delete</button></div>`;
+ const spec=[['Size',esc(i.size||'')],['Color',i.color?`<span class="sw" style="background:${CHEX[i.color]||'#ccc'}"></span>${esc(i.color)}`:''],['Fabric',esc(i.fabric||'')],['Type',esc(typeLabel(i.type))],['Formality',esc((i.styles||[]).map(x=>STYLES.find(y=>y[0]===x)?.[1]).filter(Boolean).join(', '))],['Season',esc(i.season||'')],['Condition',esc(i.condition||'')],['Lives in',esc(HOMES.find(h=>h[0]===i.home)?.[1]||'')],['Worn',`${c[id]||0}×${last[id]?' · last '+esc(fmtDay(last[id])):''}`],['Outfits',String(outsWith)]].filter(r=>r[1]);
+ $('itemBody').innerHTML=`<div class="shtop" style="justify-content:flex-end;margin-bottom:0"><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="pd"><div class="pdimg"><img src="${safeSrc(i.img)}" alt=""></div>
+ <div class="pdinfo">${i.brand?`<div class="eyebrow">${esc(i.brand)}</div>`:''}<h2 class="pdt">${esc(i.name||typeLabel(i.type))}</h2>
+ <dl class="spec">${spec.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+ ${i.notes?`<p class="pdn">${esc(i.notes)}</p>`:''}
+ <div class="row" style="margin-top:16px"><button class="btn sq" id="styleIt" style="flex:1">Style it</button><button class="btn ghost" id="editIt">Edit</button><button class="btn ghost" id="delIt">Delete</button></div></div></div>`;
  const dlg=$('itemSheet');dlg.showModal();
  $('styleIt').onclick=()=>{dlg.close();startWith(i)};
  $('editIt').onclick=()=>{dlg.close();editItem(i)};
@@ -628,7 +696,7 @@ async function loadAt(k){A.cur=k;renderQueue();const q=A.queue[k];if(!q){resetAd
  const sc=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));A.w=Math.round(img.naturalWidth*sc);A.h=Math.round(img.naturalHeight*sc);
  cv.width=A.w;cv.height=A.h;cx.drawImage(img,0,0,A.w,A.h);A.img=cx.getImageData(0,0,A.w,A.h);
  A.over=new Uint8Array(A.w*A.h);A.undo=[];A.noCut=false;$('noCut').textContent='Keep original background';
- A.form={name:'',brand:'',type:'',home:'',styles:[],color:''};renderForm();
+ A.form={name:'',brand:'',type:'',home:'',styles:[],color:'',size:'',fabric:'',season:'',condition:'',notes:''};renderForm();
  await new Promise(r=>setTimeout(r,30));
  computeLab();runCut();$('busy').classList.remove('on');
  A.form.color=localColor();renderForm();autoTag();
@@ -670,7 +738,7 @@ function alphaAt(i){return A.noCut?255:A.over[i]===1?0:A.over[i]===2?255:A.auto[
 function draw(){if(!A.img)return;const w=A.w,h=A.h;
  if(A.view==='orig'||!A.auto){cx.putImageData(A.img,0,0);return}
  const out=cx.createImageData(w,h),d=out.data,s=A.img.data,dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
- const bgc=dark?[28,28,30]:[242,242,247];
+ const bgc=dark?[28,28,30]:[245,245,247];
  for(let i=0;i<w*h;i++){const al=alphaAt(i)/255;for(let k=0;k<3;k++)d[i*4+k]=s[i*4+k]*al+bgc[k]*(1-al);d[i*4+3]=255}
  cx.putImageData(out,0,0)}
 let tolT;$('tol').oninput=()=>{clearTimeout(tolT);tolT=setTimeout(()=>{if(A.lab){A.noCut=false;runCut()}},120)};
@@ -698,7 +766,7 @@ function exportCanvas(maxSide,flatBg){const w=A.w,h=A.h;let x0=w,y0=h,x1=0,y1=0;
  const cw=x1-x0+1,ch=y1-y0+1,src=document.createElement('canvas');src.width=cw;src.height=ch;const sc=src.getContext('2d'),id=sc.createImageData(cw,ch),s=A.img.data;
  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const si=(y+y0)*w+x+x0,di=(y*cw+x)*4;id.data[di]=s[si*4];id.data[di+1]=s[si*4+1];id.data[di+2]=s[si*4+2];id.data[di+3]=alphaAt(si)}
  sc.putImageData(id,0,0);const k=Math.min(1,maxSide/Math.max(cw,ch)),out=document.createElement('canvas');out.width=Math.round(cw*k);out.height=Math.round(ch*k);const oc=out.getContext('2d');
- if(flatBg){oc.fillStyle='#f2f2f7';oc.fillRect(0,0,out.width,out.height)}oc.imageSmoothingQuality='high';oc.drawImage(src,0,0,out.width,out.height);return out}
+ if(flatBg){oc.fillStyle='#f5f5f7';oc.fillRect(0,0,out.width,out.height)}oc.imageSmoothingQuality='high';oc.drawImage(src,0,0,out.width,out.height);return out}
 const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 async function autoTag(){
  if(!sampler){$('aiLine').textContent='Tag it below. Color was picked from the photo. (Add an API key in Settings for auto-tagging.)';return}
@@ -706,7 +774,7 @@ async function autoTag(){
  if(!lim?.images){$('aiLine').textContent='Tag it below. Color was picked from the photo.';return}
  const k=A.cur;A.aiBusy=true;$('aiLine').textContent='Claude is tagging this piece…';
  try{const blob=await toBlob(exportCanvas(512,true),'image/jpeg',.85);
-  const r=await sampler.json(`You tag clothing photos for a men's wardrobe app. Reply with JSON only:\n{"isClothing":true|false,"name":"color + item, max 4 words, e.g. Olive quarter zip","type":one of ${JSON.stringify(TYPES.map(t=>t.id))},"color":one of ${JSON.stringify(COLORS.map(c=>c[0]))},"styles":array from ["professional","workwear","casual","lounge"],"brand":"brand name only if a logo, tag or label in the photo clearly shows it, else empty string"}\nDress codes: professional = office/dressy (dress shirts, blazers, dress pants, dress shoes); workwear = business casual for an engineering job at a manufacturing plant (polos, quarter zips, button-downs, chinos, clean sneakers, boots); casual = everyday/weekend; lounge = sweats and around the house. Pick every dress code that fits.`,{images:[blob],modelTier:'quick'});
+  const r=await sampler.json(`You tag clothing photos for a men's wardrobe app. Reply with JSON only:\n{"isClothing":true|false,"name":"color + item, max 4 words, e.g. Olive quarter zip","type":one of ${JSON.stringify(TYPES.map(t=>t.id))},"color":one of ${JSON.stringify(COLORS.map(c=>c[0]))},"styles":array from ["professional","workwear","casual","lounge"],"brand":"brand name only if a logo, tag or label in the photo clearly shows it, else empty string","fabric":"best guess like Cotton, Fleece, Wool, Denim, Performance","season":one of ["All year","Spring/Summer","Fall/Winter"],"notes":"one short sentence describing cut, details or graphic"}\nDress codes: professional = office/dressy (dress shirts, blazers, dress pants, dress shoes); workwear = business casual for an engineering job at a manufacturing plant (polos, quarter zips, button-downs, chinos, clean sneakers, boots); casual = everyday/weekend; lounge = sweats and around the house. Pick every dress code that fits.`,{images:[blob],modelTier:'quick'});
   if(k!==A.cur)return;
   if(r&&r.isClothing===false){$('aiLine').textContent='Claude doesn’t think this is clothing. Tag it yourself if it is.';return}
   if(T[r?.type]){A.form.type=r.type;A.form.home=T[r.type].home}
@@ -714,6 +782,9 @@ async function autoTag(){
   if(Array.isArray(r?.styles))A.form.styles=r.styles.filter(s=>STYLES.some(x=>x[0]===s));
   if(r?.name&&!$('iName').value)A.form.name=String(r.name).slice(0,40);
   if(r?.brand&&!$('iBrand').value)A.form.brand=normBrand(r.brand);
+  if(r?.fabric&&!A.form.fabric)A.form.fabric=String(r.fabric).slice(0,30);
+  if(SEASONS.includes(r?.season)&&!A.form.season)A.form.season=r.season;
+  if(r?.notes&&!A.form.notes)A.form.notes=String(r.notes).slice(0,200);
   renderForm();$('aiLine').textContent='Tagged by Claude. Tap anything to change it.';
  }catch(e){if(k===A.cur)$('aiLine').textContent=e?.code==='bad_key'?'Your API key was rejected. Check it in Settings.':'Couldn’t auto-tag this one. Tag it below.'}
  finally{A.aiBusy=false}}
@@ -721,31 +792,40 @@ function renderForm(){const f=A.form;if(document.activeElement!==$('iName'))$('i
  $('iType').innerHTML=GROUPS.map(([g,l])=>`<div class="lab">${l}</div><div class="chips">${TYPES.filter(t=>t.slots[0]===g).map(t=>chip(t.label,f.type===t.id,`data-ft="${t.id}"`)).join('')}</div>`).join('');
  $('iHome').innerHTML=HOMES.map(([v,l])=>chip(l,f.home===v,`data-fh="${v}"`)).join('');
  $('iStyle').innerHTML=STYLES.map(([v,l])=>chip(l,f.styles.includes(v),`data-fs="${v}"`)).join('');
+ $('iSeason').innerHTML=SEASONS.map(v=>chip(v,f.season===v,`data-fse="${v}"`)).join('');
+ $('iCond').innerHTML=CONDS.map(v=>chip(v,f.condition===v,`data-fco="${v}"`)).join('');
+ for(const[k,id]of[['size','iSize'],['fabric','iFabric'],['notes','iNotes']])if(document.activeElement!==$(id))$(id).value=f[k]||'';
  $('iColor').innerHTML=COLORS.map(([n,h])=>`<button class="chip dot" type="button" aria-pressed="${f.color===n}" data-fc="${esc(n)}" title="${esc(n)}" aria-label="${esc(n)}" style="background:${h}"></button>`).join('')+(f.color?`<span style="align-self:center;font-size:14px;flex:none;padding-left:4px">${esc(f.color)}</span>`:'');
 }
 $('itemForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=A.form;
  if(b.dataset.ft){f.type=b.dataset.ft;f.home=T[f.type].home}
  else if(b.dataset.fh)f.home=b.dataset.fh;
  else if(b.dataset.fs)f.styles=f.styles.includes(b.dataset.fs)?f.styles.filter(x=>x!==b.dataset.fs):[...f.styles,b.dataset.fs];
- else if(b.dataset.fc)f.color=b.dataset.fc;else return;
+ else if(b.dataset.fc)f.color=b.dataset.fc;
+ else if(b.dataset.fse)f.season=f.season===b.dataset.fse?'':b.dataset.fse;
+ else if(b.dataset.fco)f.condition=f.condition===b.dataset.fco?'':b.dataset.fco;else return;
+ readExtra();
  A.form.name=$('iName').value;A.form.brand=$('iBrand').value;renderForm()});
 $('iBrand').oninput=()=>A.form.brand=$('iBrand').value;
 $('iName').oninput=()=>A.form.name=$('iName').value;
-$('itemForm').onsubmit=async e=>{e.preventDefault();const f=A.form;f.name=$('iName').value.trim();f.brand=normBrand($('iBrand').value);
+function readExtra(){A.form.size=$('iSize').value.trim();A.form.fabric=$('iFabric').value.trim();A.form.notes=$('iNotes').value.trim()}
+for(const id of['iSize','iFabric','iNotes'])$(id).addEventListener('input',readExtra);
+$('itemForm').onsubmit=async e=>{e.preventDefault();const f=A.form;f.name=$('iName').value.trim();f.brand=normBrand($('iBrand').value);readExtra();
+ const extra={size:f.size||'',fabric:f.fabric||'',season:f.season||'',condition:f.condition||'',notes:f.notes||''};
  if(!f.type){toast('Pick what type of item it is');$('iType').scrollIntoView({behavior:'smooth',block:'center'});return}
  const btn=$('iSave');btn.disabled=true;btn.textContent='Saving…';
  try{
-  if(A.editing){const it={...A.editing,brand:f.brand,name:f.name||typeLabel(f.type),type:f.type,home:f.home||T[f.type].home,styles:f.styles,color:f.color};await Store.put('items',it);toast('Updated');resetAdd();location.hash='#closet';return}
+  if(A.editing){const it={...A.editing,...extra,brand:f.brand,name:f.name||typeLabel(f.type),type:f.type,home:f.home||T[f.type].home,styles:f.styles,color:f.color};await Store.put('items',it);toast('Updated');resetAdd();location.hash='#closet';return}
   const c=exportCanvas(700,false);let blob=await toBlob(c,'image/webp',.86);if(!blob||blob.type!=='image/webp')blob=await toBlob(c,'image/png');
   const im=await Store.saveImage(blob);
-  await Store.put('items',{id:uid(),name:f.name||[f.color,f.color?typeLabel(f.type).toLowerCase():typeLabel(f.type)].filter(Boolean).join(' '),brand:f.brand,type:f.type,home:f.home||T[f.type].home,styles:f.styles,color:f.color,...im,created:Date.now()});
+  await Store.put('items',{id:uid(),name:f.name||[f.color,f.color?typeLabel(f.type).toLowerCase():typeLabel(f.type)].filter(Boolean).join(' '),brand:f.brand,...extra,type:f.type,home:f.home||T[f.type].home,styles:f.styles,color:f.color,...im,created:Date.now()});
   toast('Added to your closet');nextInQueue();
  }catch(err){toast(err.message||'Could not save the photo')}
  finally{btn.disabled=false;btn.textContent='Save to closet'}};
 $('iSkip').onclick=()=>{if(A.editing){resetAdd();location.hash='#closet'}else nextInQueue()};
 function nextInQueue(){if(A.cur+1<A.queue.length)loadAt(A.cur+1);else resetAdd()}
 function resetAdd(){A.queue.forEach(q=>URL.revokeObjectURL(q.url));A.queue=[];A.cur=-1;A.img=null;A.editing=null;$('editor').hidden=true;$('itemForm').hidden=true;$('pickers').hidden=false;$('queue').innerHTML='';$('addTitle').textContent='Add to closet'}
-function editItem(i){resetAdd();A.editing=i;A.form={name:i.name||'',brand:i.brand||'',type:i.type,home:i.home,styles:[...(i.styles||[])],color:i.color||''};
+function editItem(i){resetAdd();A.editing=i;A.form={size:i.size||'',fabric:i.fabric||'',season:i.season||'',condition:i.condition||'',notes:i.notes||'',name:i.name||'',brand:i.brand||'',type:i.type,home:i.home,styles:[...(i.styles||[])],color:i.color||''};
  $('pickers').hidden=true;$('itemForm').hidden=false;$('addTitle').textContent='Edit piece';$('aiLine').innerHTML=`<img src="${safeSrc(i.img)}" alt="" style="max-height:180px;margin:0 auto;object-fit:contain">`;
  renderForm();location.hash='#add'}
 
